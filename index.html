@@ -1,0 +1,428 @@
+https://fonts.googleapis.com/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100905;
+  color: #f7dfb5;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: #a45a20;
+  filter: blur(140px);
+  opacity: .12;
+  top: 35%;
+  left: 30%;
+  pointer-events: none;
+}
+
+.intro {
+  text-align: center;
+  z-index: 2;
+  animation: appear 2s ease;
+}
+
+.small {
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.4;
+  color: #e5c7a1;
+  margin-bottom: 38px;
+}
+
+.love {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 11vw, 75px);
+  color: #ffe4b3;
+  text-shadow:
+    0 0 10px #d99c54,
+    0 0 25px #b76a2a,
+    0 0 55px #a45a20;
+  animation: pulse 2s infinite alternate;
+}
+
+.caption {
+  margin-top: 45px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #bca58b;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story {
+  display: none;
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  z-index: 2;
+  animation: appear 2s ease;
+}
+
+.story.show {
+  display: block;
+}
+
+.story-heading {
+  font-size: 22px;
+  font-style: italic;
+  margin-bottom: 22px;
+  color: #d9b994;
+}
+
+.portrait {
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: sepia(.12);
+}
+
+.bottom-text {
+  margin-top: 20px;
+  font-size: 17px;
+  letter-spacing: .5px;
+  color: #d6c0a7;
+}
+
+.code-box {
+  width: 95%;
+  max-width: 600px;
+  margin: 25px auto 0;
+  background: rgba(35,25,20,.85);
+  border: 1px solid rgba(215,180,140,.2);
+  border-radius: 9px;
+  padding: 14px;
+  text-align: left;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.8;
+  color: #d9a879;
+  min-height: 90px;
+  overflow: hidden;
+}
+
+.code-title {
+  color: #b69c85;
+  border-bottom: 1px solid #49372a;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  background: #e3bb84;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.footer {
+  font-size: 12px;
+  color: #9b826b;
+  margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<section class="page">
+
+  <div class="intro" id="intro">
+
+    <div class="small">
+      Before 2026 ends,<br>
+      he sent me this
+    </div>
+
+    <div class="love">
+      I Love You
+    </div>
+
+    <div class="caption">
+      One love, every language ❤️
+    </div>
+
+  </div>
+
+  <div class="story" id="story">
+
+    <div class="story-heading">
+      one love, every language
+    </div>
+
+    <div class="portrait">
+      <canvas id="portrait" width="720" height="900"></canvas>
+    </div>
+
+    <div class="bottom-text">
+      He wrote "I love you" in 60 languages<br>
+      and it turned into me.
+    </div>
+
+    <div class="code-box">
+      <div class="code-title">♡ love.js</div>
+      <div id="codeText"></div>
+      <span class="cursor"></span>
+    </div>
+
+    <div class="footer">
+      Made with love ❤️
+    </div>
+
+  </div>
+
+</section>
+
+<img id="myPhoto" src="me.jpg" style="display:none" alt="My portrait">
+
+<script>
+
+// I LOVE YOU IN 60 LANGUAGES
+
+const words = [
+"I love you", "Te amo", "Je t'aime",
+"Ich liebe dich", "Ti amo", "Eu te amo",
+"Я тебя люблю", "Seni seviyorum",
+"Main tumse pyaar karta hoon",
+"मैं तुमसे प्यार करता हूँ",
+"愛してる", "사랑해", "我爱你",
+"أحبك", "मैं तुझसे प्यार करता हूँ",
+"Ik hou van jou", "Jag älskar dig",
+"Jeg elsker deg", "Jeg elsker dig",
+"Rakastan sinua", "Kocham cię",
+"Te iubesc", "Miluji tě", "Ľúbim ťa",
+"Volim te", "Ljubim te", "Te quiero",
+"Ma armastan sind", "Es mīlu tevi",
+"Aš tave myliu", "S'agapo",
+"Σε αγαπώ", "Mahal kita",
+"Minä rakastan sinua", "Nakupenda",
+"Ngiyakuthanda", "A hụrụ m gị n'anya",
+"Mo nifẹ rẹ", "Ndagukunda",
+"Ek het jou lief", "Ke a go rata",
+"Wo ai ni", "Ngo oi nei",
+"Anh yêu em", "Phom rak khun",
+"Chan rak khun", "Saya cinta padamu",
+"Aku cinta kamu", "Mahal ko ikaw",
+"Obicham te", "Te dua", "Ljubim te",
+"Ya tebya lyublyu", "Mi amas vin",
+"Ich han di gärn", "T'estimo",
+"Eu gosto de você", "Amo-te",
+"Ti tengu caru", "Naku penda",
+"Rwy'n dy garu di"
+];
+
+const photo = document.getElementById("myPhoto");
+const canvas = document.getElementById("portrait");
+const ctx = canvas.getContext("2d");
+
+let animationFrame = 0;
+
+function createPortrait() {
+
+  if (!photo.complete || !photo.naturalWidth) return;
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Fit image inside canvas
+  const scale = Math.max(
+    W / photo.naturalWidth,
+    H / photo.naturalHeight
+  );
+
+  const iw = photo.naturalWidth * scale;
+  const ih = photo.naturalHeight * scale;
+
+  const ox = (W - iw) / 2;
+  const oy = (H - ih) / 2;
+
+  ctx.save();
+  ctx.drawImage(photo, ox, oy, iw, ih);
+
+  const imageData = ctx.getImageData(0,0,W,H);
+  const pixels = imageData.data;
+
+  // Dark cinematic base
+  ctx.fillStyle = "#120b07";
+  ctx.fillRect(0,0,W,H);
+
+  // Create portrait using words
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+
+  let index = 0;
+
+  const stepX = 76;
+  const stepY = 17;
+
+  for (let y = 5; y < H; y += stepY) {
+
+    for (let x = 2; x < W; x += stepX) {
+
+      const p = (Math.floor(y)*W + Math.floor(x))*4;
+
+      const r = pixels[p];
+      const g = pixels[p+1];
+      const b = pixels[p+2];
+
+      const brightness = (r+g+b)/3;
+
+      const word = words[index % words.length];
+      index++;
+
+      // Subtle movement
+      const shift = Math.sin(
+        (animationFrame + x + y) * .008
+      ) * 1.5;
+
+      ctx.font = "italic 11px Georgia";
+
+      if (brightness > 175) {
+        ctx.fillStyle = "rgba(244,211,167,.85)";
+      } else if (brightness > 105) {
+        ctx.fillStyle = "rgba(185,133,85,.85)";
+      } else {
+        ctx.fillStyle = "rgba(100,68,46,.9)";
+      }
+
+      ctx.fillText(word, x, y + shift);
+    }
+  }
+
+  // Subtle original portrait underneath
+  ctx.globalAlpha = .12;
+  ctx.drawImage(photo, ox, oy, iw, ih);
+  ctx.restore();
+
+  animationFrame += .4;
+
+}
+
+function animate() {
+  createPortrait();
+  requestAnimationFrame(animate);
+}
+
+// Show story after intro
+
+setTimeout(() => {
+
+  document.getElementById("intro").style.display = "none";
+
+  document.getElementById("story").classList.add("show");
+
+  animate();
+
+  startTyping();
+
+}, 4500);
+
+
+// Typing animation
+
+const codeLines = [
+"const words = [...everyLanguage(60)];",
+"const portrait = createCanvas(me);",
+"camera.pullout({ slowly: true });",
+"words.turnInto(me);",
+"",
+"// One love, one person ❤️",
+"forever.send(me);"
+];
+
+function startTyping() {
+
+  const target = document.getElementById("codeText");
+  let line = 0;
+  let char = 0;
+
+  function type() {
+
+    if (line >= codeLines.length) return;
+
+    if (char < codeLines[line].length) {
+
+      target.innerHTML += codeLines[line][char];
+      char++;
+
+      setTimeout(type, 45);
+
+    } else {
+
+      target.innerHTML += "<br>";
+      line++;
+      char = 0;
+
+      setTimeout(type, 250);
+
+    }
+
+  }
+
+  type();
+
+}
+
+photo.onload = () => {
+  createPortrait();
+};
+
+</script>
+
+</body>
+</html>
